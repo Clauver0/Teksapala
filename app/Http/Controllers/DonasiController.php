@@ -339,4 +339,83 @@ class DonasiController extends Controller
 
         return view('donasi.detail-donasi-user', compact('donasi'));
     }
+    public function sertifikatForm(Donasi $donasi)
+    {
+        $donasi->load([
+            'donatur',
+            'detailDonasis.jadwalTanaman.tanaman',
+            'detailDonasis.jadwalTanaman.jadwal',
+        ]);
+
+        return view('donasi.upload-sertifikat', compact('donasi'));
+    }
+
+    public function sertifikatUpload(Request $request, Donasi $donasi)
+    {
+        $request->validate([
+            'file_sertifikat' => 'required|file|mimes:pdf,jpg,jpeg,png|max:10240',
+        ], [
+            'file_sertifikat.required' => 'Pilih file sertifikat terlebih dahulu.',
+            'file_sertifikat.mimes'    => 'Format harus PDF, JPG, atau PNG.',
+            'file_sertifikat.max'      => 'Ukuran maksimal 10 MB.',
+        ]);
+
+        if ($donasi->status_verifikasi !== 'Terverifikasi') {
+            return back()->with('error', 'Sertifikat hanya bisa diunggah untuk donasi yang sudah terverifikasi.');
+        }
+
+        $path = $request->file('file_sertifikat')->store('sertifikat_donasi', 'public');
+
+        // hapus file lama kalau diganti
+        if ($donasi->file_sertifikat) {
+            Storage::disk('public')->delete($donasi->file_sertifikat);
+        }
+
+        $donasi->update(['file_sertifikat' => $path]);
+
+        return back()->with('success', 'Sertifikat berhasil diunggah.');
+    }
+
+    public function sertifikatHapus(Donasi $donasi)
+    {
+        if ($donasi->file_sertifikat) {
+            Storage::disk('public')->delete($donasi->file_sertifikat);
+            $donasi->update(['file_sertifikat' => null]);
+        }
+
+        return back()->with('success', 'Sertifikat dihapus.');
+    }
+
+    public function sertifikatUnduh(Donasi $donasi)
+    {
+        $donatur = Auth::guard('donatur')->user();
+
+        abort_if(!$donatur || $donasi->id_donatur !== $donatur->id_donatur, 403);
+        abort_if(
+            !$donasi->file_sertifikat || !Storage::disk('public')->exists($donasi->file_sertifikat),
+            404,
+            'Sertifikat belum tersedia.'
+        );
+
+        $ext = pathinfo($donasi->file_sertifikat, PATHINFO_EXTENSION);
+
+        return Storage::disk('public')->download(
+            $donasi->file_sertifikat,
+            'Sertifikat-' . $donasi->id_donasi . '.' . $ext
+        );
+    }
+    public function sertifikatPreview(Donasi $donasi)
+    {
+        $donatur = Auth::guard('donatur')->user();
+
+        abort_if(!$donatur || $donasi->id_donatur !== $donatur->id_donatur, 403);
+        abort_if(
+            !$donasi->file_sertifikat || !Storage::disk('public')->exists($donasi->file_sertifikat),
+            404,
+            'Sertifikat belum tersedia.'
+        );
+
+        // tampil inline (bukan download), jadi bisa dipakai di <iframe>/<img>
+        return response()->file(Storage::disk('public')->path($donasi->file_sertifikat));
+    }
 }

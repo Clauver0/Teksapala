@@ -128,6 +128,22 @@
                                 data-items='@json($detailItems)'>
                             Detail
                         </button>
+
+                        @if($status === 'Terverifikasi')
+                            @if($donation->file_sertifikat)
+                                @php $extSertif = strtolower(pathinfo($donation->file_sertifikat, PATHINFO_EXTENSION)); @endphp
+                                <button type="button"
+                                        class="btn-detail-popup js-open-sertif-modal"
+                                        data-id="{{ $donation->id_donasi }}"
+                                        data-tipe="{{ $extSertif === 'pdf' ? 'pdf' : 'img' }}"
+                                        data-preview="{{ route('donasi.sertifikat.preview', $donation->id_donasi) }}"
+                                        data-unduh="{{ route('donasi.sertifikat.unduh', $donation->id_donasi) }}">
+                                    🎓 Lihat Sertifikat
+                                </button>
+                            @else
+                                <span class="sertifikat-pending">Sertifikat belum tersedia</span>
+                            @endif
+                        @endif
                     </div>
                 </div>
             @empty
@@ -187,6 +203,77 @@
                 </div>
             </div>
         </div>
+        <!-- Pop-up Preview Sertifikat -->
+        <div class="don-modal-backdrop" id="sertifModal" role="dialog" aria-modal="true"
+            aria-labelledby="sertifModalTitle" aria-hidden="true">
+            <div class="don-modal-card sertif-modal-card">
+                <div class="don-modal-header">
+                    <h2 class="don-modal-title" id="sertifModalTitle">Preview Sertifikat</h2>
+                    <button type="button" class="don-modal-close" id="closeSertifModal" aria-label="Tutup pop-up">&times;</button>
+                </div>
+
+                <div class="don-modal-body">
+                    <div id="sertifPreviewWrap"></div>
+                </div>
+
+                <div class="don-modal-footer sertif-modal-footer">
+                    <button type="button" class="don-modal-btn-close" id="closeSertifModalFooter">Tutup</button>
+                    <a href="#" class="btn-detail-popup" id="sertifDownloadBtn">Unduh Sertifikat</a>
+                </div>
+            </div>
+        </div>
+
+        <script>
+        (() => {
+            const modal    = document.getElementById('sertifModal');
+            const wrap     = document.getElementById('sertifPreviewWrap');
+            const title    = document.getElementById('sertifModalTitle');
+            const download = document.getElementById('sertifDownloadBtn');
+
+            function openModal(btn) {
+                const { id, tipe, preview, unduh } = btn.dataset;
+
+                title.textContent = 'Sertifikat ' + (id || '');
+                download.href = unduh;
+                wrap.innerHTML = '';
+
+                if (tipe === 'pdf') {
+                    const frame = document.createElement('iframe');
+                    frame.src = preview;
+                    frame.className = 'sertif-preview-frame';
+                    frame.title = 'Preview sertifikat ' + (id || '');
+                    wrap.appendChild(frame);
+                } else {
+                    const img = document.createElement('img');
+                    img.src = preview;
+                    img.alt = 'Sertifikat ' + (id || '');
+                    img.className = 'sertif-preview-img';
+                    wrap.appendChild(img);
+                }
+
+                modal.classList.add('is-open');
+                modal.setAttribute('aria-hidden', 'false');
+            }
+
+            function closeModal() {
+                modal.classList.remove('is-open');
+                modal.setAttribute('aria-hidden', 'true');
+                wrap.innerHTML = ''; // hentikan load iframe/gambar
+            }
+
+            document.querySelectorAll('.js-open-sertif-modal').forEach(btn => {
+                btn.addEventListener('click', () => openModal(btn));
+            });
+
+            document.getElementById('closeSertifModal').addEventListener('click', closeModal);
+            document.getElementById('closeSertifModalFooter').addEventListener('click', closeModal);
+            modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+            });
+        })();
+        </script>
+
 
         <script>
         (() => {
