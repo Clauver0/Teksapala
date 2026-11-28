@@ -131,5 +131,26 @@
     </div>
 
     @include('donasi.help-modal')
+    @if (session('success') || session('error'))
+    <div id="popupNotif" style="position:fixed; inset:0; background:rgba(0,0,0,.5);
+         display:flex; align-items:center; justify-content:center; z-index:99999;">
+        <div style="background:#fff; padding:24px 32px; border-radius:12px;
+                    text-align:center; max-width:340px;">
+            <div style="width:48px; height:48px; margin:0 auto 12px; border-radius:50%;
+                        color:#fff; font-size:24px; display:flex; align-items:center;
+                        justify-content:center;
+                        background:{{ session('success') ? '#2e9e5b' : '#d9534f' }};">
+                {{ session('success') ? '✓' : '!' }}
+            </div>
+            <p>{{ session('success') ?? session('error') }}</p>
+            <button type="button"
+                    onclick="document.getElementById('popupNotif').remove()"
+                    style="margin-top:12px; padding:8px 24px; border:0; border-radius:8px;
+                           background:#5a3d17; color:#fff; cursor:pointer;">
+                OK
+            </button>
+        </div>
+    </div>
+@endif
 </body>
 </html>

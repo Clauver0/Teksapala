@@ -166,27 +166,27 @@ class DonasiController extends Controller
     }
 
     public function tampilPembayaran()
-    {
-        $total = session('total_donasi');
-        $items = session('item_donasi', []);
-        $jenis = session('jenis_donasi');
+{
+    $total = session('total_donasi');
+    $items = session('item_donasi', []);
+    $jenis = session('jenis_donasi');
 
-        if (!$total) {
-            return redirect()->route('donasi')
-                ->with('error', 'Data donasi tidak ditemukan.');
-        }
-
-        if ($jenis === 'tanaman' && empty($items)) {
-            return back()->with('error', 'Data donasi tidak ditemukan.');
-        }
-
-        $banks = $this->dataBank();
-
-        return view(
-            'donasi.donasi-pembayaran',
-            compact('total', 'banks', 'items', 'jenis')
-        );
+    if (!$total && !session()->has('success')) {
+        return redirect()->route('donasi')
+            ->with('error', 'Data donasi tidak ditemukan.');
     }
+
+    if ($total && $jenis === 'tanaman' && empty($items)) {
+        return back()->with('error', 'Data donasi tidak ditemukan.');
+    }
+
+    $banks = $this->dataBank();
+
+    return view(
+        'donasi.donasi-pembayaran',
+        compact('total', 'banks', 'items', 'jenis')
+    );
+}
 
     private function dataBank(): array
     {
@@ -323,8 +323,8 @@ class DonasiController extends Controller
 
         session()->forget(['total_donasi', 'item_donasi', 'jenis_donasi']);
 
-        return redirect()->route('donasi')
-            ->with('success', 'Bukti donasi berhasil dikirim. Menunggu verifikasi.');
+      return redirect()->route('donasi')
+    ->with('success', 'Bukti donasi berhasil dikirim. Menunggu verifikasi.');
     }
 
     public function detailUser(Donasi $donasi)
