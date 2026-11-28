@@ -20,12 +20,17 @@ class JadwalRequest extends FormRequest
             'lokasi_pelaksanaan'  => ['required', 'string', 'max:100'],
             'deskripsi'           => ['required', 'string', 'max:255'],
             'tanggal_pelaksanaan' => array_filter(['required', 'date', $sedangTambah ? 'after_or_equal:today' : null]),
-            'gambar'              => [
-                $sedangTambah ? 'required' : 'nullable',
-                'image',
-                'mimes:jpg,jpeg,png,webp',
-                'max:2048', // KB
-            ],
+           'gambar' => [
+    'nullable',
+    'image',
+    'mimes:jpg,jpeg,png,webp',
+    'max:2048',
+],
+
+'gambar_url' => [
+    'nullable',
+    'url',
+],
         ];
     }
 
@@ -34,9 +39,10 @@ class JadwalRequest extends FormRequest
         return [
             'judul'               => 'judul',
             'lokasi_pelaksanaan'  => 'lokasi pelaksanaan',
-            'deskripsi'           => 'deskripsi',
-            'tanggal_pelaksanaan' => 'tanggal pelaksanaan',
-            'gambar'              => 'gambar sampul',
+            'deskripsi'            => 'deskripsi',
+            'tanggal_pelaksanaan'  => 'tanggal pelaksanaan',
+            'gambar'               => 'gambar sampul',
+            'gambar_url'           => 'link gambar',
         ];
     }
 }

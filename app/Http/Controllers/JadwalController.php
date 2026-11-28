@@ -32,18 +32,33 @@ class JadwalController extends Controller
     }
 
     public function store(JadwalRequest $request): RedirectResponse
-    {
-        Gate::authorize('create', Jadwal::class);     // BARU
+{
+    Gate::authorize('create', Jadwal::class);
 
-        $data = $request->validated();
-        $data['gambar'] = $request->file('gambar')->store('gambar-jadwal', 'public');
-        $data['id_komunitas'] = $this->idKomunitas($request);
-        $data['status_pelaksanaan'] = self::STATUS_AWAL;
+    $data = $request->validated();
 
-        Jadwal::create($data);
-
-        return redirect()->route('jadwal.index')->with('sukses', 'Jadwal berhasil ditambahkan.');
+    // Jika komunitas mengupload file dari komputer
+    if ($request->hasFile('gambar')) {
+        $data['gambar'] = $request->file('gambar')
+            ->store('gambar-jadwal', 'public');
     }
+
+    // Jika komunitas memasukkan link gambar
+    elseif (!empty($request->gambar_url)) {
+        $data['gambar'] = $request->gambar_url;
+    }
+
+    $data['id_komunitas'] = $this->idKomunitas($request);
+    $data['status_pelaksanaan'] = self::STATUS_AWAL;
+
+    // Hapus field tambahan yang tidak ada di tabel jadwal
+    unset($data['gambar_url']);
+
+    Jadwal::create($data);
+
+    return redirect()->route('jadwal.index')
+        ->with('sukses', 'Jadwal berhasil ditambahkan.');
+}
 
     public function show(Jadwal $jadwal): View
     {
@@ -59,22 +74,51 @@ class JadwalController extends Controller
         return view('jadwal.edit-jadwal', compact('jadwal'));
     }
 
-    public function update(JadwalRequest $request, Jadwal $jadwal): RedirectResponse
-    {
-        Gate::authorize('update', $jadwal);           // BARU: wajib juga di sini, bukan hanya di edit()
+   public function update(JadwalRequest $request, Jadwal $jadwal): RedirectResponse
+{
+    Gate::authorize('update', $jadwal);
 
-        $data = $request->validated();
-        unset($data['gambar']);
+    $data = $request->validated();
 
-        if ($request->hasFile('gambar')) {
+    // Jangan langsung menghapus gambar lama
+    unset($data['gambar'], $data['gambar_url']);
+
+    // Jika upload gambar baru
+    if ($request->hasFile('gambar')) {
+
+        // Hapus gambar lama hanya jika gambar berasal dari Storage
+        if (!empty($jadwal->gambar)
+            && !str_starts_with($jadwal->gambar, 'http://')
+            && !str_starts_with($jadwal->gambar, 'https://')) {
+
             Storage::disk('public')->delete($jadwal->gambar);
-            $data['gambar'] = $request->file('gambar')->store('gambar-jadwal', 'public');
         }
 
-        $jadwal->update($data);
-
-        return redirect()->route('jadwal.show', $jadwal)->with('sukses', 'Jadwal berhasil diperbarui.');
+        // Simpan upload gambar baru
+        $data['gambar'] = $request->file('gambar')
+            ->store('gambar-jadwal', 'public');
     }
+
+    // Jika menggunakan link gambar baru
+    elseif (!empty($request->gambar_url)) {
+
+        // Hapus gambar lama jika berasal dari Storage
+        if (!empty($jadwal->gambar)
+            && !str_starts_with($jadwal->gambar, 'http://')
+            && !str_starts_with($jadwal->gambar, 'https://')) {
+
+            Storage::disk('public')->delete($jadwal->gambar);
+        }
+
+        // Simpan link ke database
+        $data['gambar'] = $request->gambar_url;
+    }
+
+    $jadwal->update($data);
+
+    return redirect()->route('jadwal.show', $jadwal)
+        ->with('sukses', 'Jadwal berhasil diperbarui.');
+}
 
     public function arsip(Jadwal $jadwal): RedirectResponse
     {
