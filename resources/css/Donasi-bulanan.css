@@ -99,11 +99,48 @@
 
 .card-input-donasi-header {
     position: relative;
-    padding: 0; /* hapus padding supaya gambar menempel */
-    height: 100px;
+    padding: 0;
     flex-shrink: 0;
+    background-image: var(--gambar-kartu);
+    background-size: cover;
+    background-position: center;
+    height: 110px; /* tinggi tetap, ubah sesuai selera */
+    min-height: 0;
+
+    display: flex;
+    align-items: center; /* tengah vertikal */
+    justify-content: center; /* tengah horizontal */
+    text-align: center;
 }
 
+.card-input-donasi-header .header-teks {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+}
+
+.card-input-donasi-header .header-teks small,
+.card-input-donasi-header .header-teks h3 {
+    display: block;
+    margin: 0;
+}
+
+.card-input-donasi-header .header-teks h3 {
+    margin-top: 6px; /* jarak antara dua baris teks */
+}
+
+.card-input-donasi-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+/* Teks tetap di atas lapisan gelap */
+.card-input-donasi-header .header-teks {
+    position: relative;
+    z-index: 1;
+}
 .donasi-input-header {
     display: block;
     width: 100%;
@@ -135,17 +172,9 @@
 .card-input-donasi-body {
     border-radius: 12px;
     width: 90%;
-    margin: auto auto 10px;
+    margin: 20px auto 0;
     padding: 10px 0;
     background-color: #d9cab0;
-}
-
-.daftar-tanaman {
-    display: flex;
-    flex-direction: row;
-    gap: 15px;
-    padding: 10px 15px;
-    overflow-x: auto;
 }
 
 .item-tanaman {
@@ -173,11 +202,12 @@
 }
 
 .daftar-tanaman {
+    margin: 20px auto 0;
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
     gap: 15px;
-    padding: 10px 15px;
+    padding: 0px 15px;
     overflow-x: scroll; /* scrollbar selalu tampil */
     overflow-y: hidden;
 }
@@ -229,7 +259,7 @@
     justify-content: left;
     width: 70%;
     height: 50px;
-    margin: auto auto 30px;
+    margin: 30px;
     box-sizing: border-box;
     border-radius: 12px;
     background-color: #ffffff;

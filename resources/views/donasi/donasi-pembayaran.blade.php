@@ -82,7 +82,7 @@
             <div class="qris-header">Pembayaran dengan QRIS</div>
             
             <div class="qris-body">
-                <img src="{{ asset('images/qris.png') }}" alt="Kode QRIS" class="gambar-qris-modal">
+                <img src="{{ asset('icons/TEKSAPALAjpg.jpg') }}" alt="Kode QRIS" class="gambar-qris-modal">
 
                 <div class="qris-actions">
                     <button type="button" class="qris-kembali" id="lanjutQris">Lanjutkan</button>

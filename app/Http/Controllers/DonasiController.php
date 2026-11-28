@@ -46,6 +46,8 @@ class DonasiController extends Controller
 
     public function tanaman($idJadwal)
     {
+         $jadwal = Jadwal::where('id_jadwal', $idJadwal)->firstOrFail();
+
         $tanaman = DB::table('jadwal_tanaman')
             ->join('tanaman', 'tanaman.id_tanaman', '=', 'jadwal_tanaman.id_tanaman')
             ->where('jadwal_tanaman.id_jadwal', $idJadwal)
@@ -59,7 +61,7 @@ class DonasiController extends Controller
             )
             ->get();
 
-        return view('donasi.Donasi', compact('tanaman'));
+        return view('donasi.Donasi', compact('jadwal','tanaman'));
     }
 
     public function daftar()

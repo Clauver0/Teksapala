@@ -1,3 +1,10 @@
+@php
+    use Illuminate\Support\Str;
+
+    $gambarHeader = Str::startsWith($jadwal->gambar, ['http://', 'https://'])
+        ? $jadwal->gambar
+        : asset('storage/' . $jadwal->gambar);
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,14 +27,13 @@
              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       
         
            <div class="card-input-donasi">
-            <div class="card-input-donasi-header">
-                 <img src="/icons/don1.png" alt="donasi" class="donasi-input-header">
-                <div class="header-teks">
-                     <small>Donasikan Tanaman</small>
-                     &nbsp;     
-                     <h3>PENANAMAN MANGROVE DI PANTAI CEMARA</h3>
-                </div>
-            </div> 
+            <div class="card-input-donasi-header"
+     style="--gambar-kartu: url('{{ $gambarHeader }}');">
+    <div class="header-teks">
+        <small>Donasikan Tanaman</small>
+        <h3>{{ strtoupper($jadwal->judul) }}</h3>
+    </div>
+</div>
 
            <div class="card-input-donasi-body">
                     <div class="daftar-tanaman">
