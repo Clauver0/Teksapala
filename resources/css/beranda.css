@@ -23,21 +23,24 @@ body.beranda-layout {
 .hehe-content {
     flex: 1;
     display: flex;
-    align-items: center;
-    justify-content: right;
-    padding: 2rem;
-    min-width: 0; /* PENTING: Mencegah elemen teks mendorong layout berantakan */
+    align-items: center;       /* posisi vertikal */
+    justify-content: flex-end; /* atau flex-start / center */
+    padding: 2rem 14rem;        /* atur padding atas-bawah dan kiri-kanan di sini */
+    min-width: 0;
+    box-sizing: border-box;    /* penting agar padding tidak menambah lebar flex item */
 }
 
 .hehe-quote {
     color: #ffffff;
     font-size: 3rem;
     font-family: 'Josefin Slab', serif;
-    font-weight: 400; /* Regular */
+    font-weight: 400;
     line-height: 1.35;
-    max-width: 480px;
-    font-style: italic; /* Membuatnya berkesan kutipan yang estetik */
+    max-width: 100%;           /* agar menyesuaikan ruang jika padding diperbesar */
+    width: 480px;              /* batas lebar ideal */
+    font-style: italic;
     text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    box-sizing: border-box;
 }
 
 /* Dashboard Panel Kanan / Latar Belakang di Belakang Kartu */
