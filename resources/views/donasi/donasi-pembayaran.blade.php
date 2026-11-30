@@ -16,11 +16,18 @@
     </div>
 
     <div class="card" id="main-panel">
-        <div class="card-header">LIHAT INFORMASI DONASI</div>
-
+        
+        <div class="card-header"><a class="dok-back" href="{{ route('donasi') }}" aria-label="Kembali ke beranda">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+                 <line x1="19" y1="12" x2="5" y2="12"></line>
+                 <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+         </a>LIHAT INFORMASI DONASI</div>
+         
+         
         <div class="card-body">
-             <button type="button" class="btn btn-donasi"
-            onclick="window.location.href='/donasi'">Donasi</button>
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
             {{-- Kotak metode pembayaran --}}
@@ -49,7 +56,7 @@
             </div>
         </div>
     </div>
-
+</div>
     {{-- MODAL BANK --}}
     <div class="bank-overlay" id="modalBank">
         <div class="bank-card">

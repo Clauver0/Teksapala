@@ -53,14 +53,39 @@
 }
 
 .card-header {
+    position: relative; /* acuan posisi untuk tombol kembali */
     background-color: #5c4018;
     color: white;
     font-weight: bold;
-    padding: 15px;
+    padding: 15px 56px; /* ruang kiri-kanan supaya teks tidak tertimpa panah */
     text-align: center;
     font-size: 25px;
 }
+/* Tombol kembali di pojok kiri header */
+.dok-back {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: #fff; /* panah putih, kontras dengan header cokelat */
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
 
+.dok-back:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.dok-back:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
 .card-body {
     padding: 20px;
     min-height: 250px;
@@ -347,7 +372,8 @@
 /* Kotak besar "Metode Pembayaran" */
 .card-pembayaran {
     width: 90%;
-    padding-bottom: 22px;
+    padding: 0; /* header menempel ke atas */
+    padding-bottom: 40px; /* ruang kosong di bawah, ubah sesuai selera */
     border-radius: 12px;
     background-color: #f1f1f1;
     overflow: hidden;
@@ -361,6 +387,7 @@
     font-size: 18px;
     font-weight: bold;
     text-align: center;
+
 }
 
 /* Dua kartu: BANK dan QRIS */
