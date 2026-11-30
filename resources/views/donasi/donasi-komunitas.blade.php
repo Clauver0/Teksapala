@@ -86,6 +86,9 @@
                                        class="btn-action btn-detail">
                                         Detail
                                     </a>
+                                    <a href="{{ route('komunitas.donasi.sertifikat', $donasi->id_donasi) }}" class="badge-status badge-verified">
+                                        {{ $donasi->file_sertifikat ? 'Kelola Sertifikat' : 'Upload Sertifikat' }}
+                                    </a>
 
                                     @if ($donasi->status_verifikasi !== 'Terverifikasi')
                                         <form action="{{ route('komunitas.donasi.verifikasi', $donasi->id_donasi) }}"

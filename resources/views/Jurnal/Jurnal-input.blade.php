@@ -40,15 +40,15 @@
                                oninput="this.setCustomValidity('')">
                         </div>
                        <div class="tanggal-jurnal">
-  <label for="tanggal">Tanggal Jurnal :</label>
-  <input type="date" id="tanggal" name="tanggal_jurnal" class="form-control"
-         required
-         min="{{ date('Y-m-d') }}"
-         value="{{ old('tanggal_jurnal') }}"
-         title="Tanggal jurnal wajib dipilih!"
-         oninvalid="if (this.validity.rangeUnderflow) { this.setCustomValidity('Tanggal tidak boleh sebelum hari ini!') } else { this.setCustomValidity('Tanggal jurnal wajib dipilih!') }"
-         oninput="this.setCustomValidity('')">
-</div>
+                          <label for="tanggal">Tanggal Jurnal :</label>
+                          <input type="date" id="tanggal" name="tanggal_jurnal" class="form-control"
+                              required
+                              min="{{ date('Y-m-d') }}"
+                              value="{{ old('tanggal_jurnal') }}"
+                              title="Tanggal jurnal wajib dipilih!"
+                              oninvalid="if (this.validity.rangeUnderflow) { this.setCustomValidity('Tanggal tidak boleh sebelum hari ini!') } else { this.setCustomValidity('Tanggal jurnal wajib dipilih!') }"
+                              oninput="this.setCustomValidity('')">
+                        </div>
                         <div class="jenis-jurnal">
                           <label for="jenis">Jenis Tanaman:</label>
                           <input type="text" id="jenis" name="jenis_tanaman" class="form-control"

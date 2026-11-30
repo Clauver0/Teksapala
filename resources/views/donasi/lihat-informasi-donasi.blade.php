@@ -33,10 +33,28 @@
 
             <div class="donation-list">
 
-                @forelse ($jadwals as $jadwal)
+               @forelse ($jadwals as $jadwal)
 
-                    <div class="donation-item"
-                         style="--gambar-kartu: url('{{ $jadwal->gambar }}');">
+               
+
+    @php
+        $gambar = $jadwal->gambar;
+
+        if (!empty($gambar)) {
+            // Jika gambar berupa link dari internet
+            if (str_starts_with($gambar, 'http://') || str_starts_with($gambar, 'https://')) {
+                $gambar = $gambar;
+            }
+
+            // Jika gambar berupa path storage
+            else {
+                $gambar = asset('storage/' . ltrim($gambar, '/'));
+            }
+        }
+    @endphp
+
+                   <div class="donation-item"
+     style="--gambar-kartu: url('{{ $gambar }}');">
 
                         <div>
                             {{-- Nama kegiatan --}}

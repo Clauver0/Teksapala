@@ -105,7 +105,13 @@ Route::middleware('auth:komunitas')->group(function () {
     Route::get('/edit-jurnal/{jurnal}', [JurnalController::class, 'edit'])->name('jurnals.edit');
     Route::put('/edit-jurnal/{jurnal}', [JurnalController::class, 'update'])->name('jurnals.update');
     Route::delete('/kelola-jurnal/{jurnal}', [JurnalController::class, 'destroy'])->name('jurnals.destroy');
-});
+    Route::get('/komunitas/donasi/{donasi}/sertifikat', [DonasiController::class, 'sertifikatForm'])
+        ->name('komunitas.donasi.sertifikat');
+    Route::post('/komunitas/donasi/{donasi}/sertifikat', [DonasiController::class, 'sertifikatUpload'])
+        ->name('komunitas.donasi.sertifikat.upload');
+    Route::delete('/komunitas/donasi/{donasi}/sertifikat', [DonasiController::class, 'sertifikatHapus'])
+        ->name('komunitas.donasi.sertifikat.hapus');
+    });
 Route::middleware('auth:komunitas')
     ->prefix('komunitas/dokumentasi')
     ->name('komunitas.dokumentasi.')
@@ -129,5 +135,9 @@ Route::middleware('auth:komunitas')
 
 Route::view('/tentang-kami', 'tentang-kami')->name('tentang');
 
-
-
+Route::middleware('auth:donatur')->group(function () {
+    Route::get('/donasi/{donasi}/sertifikat/unduh', [DonasiController::class, 'sertifikatUnduh'])
+        ->name('donasi.sertifikat.unduh');
+    Route::get('/donasi/{donasi}/sertifikat/preview', [DonasiController::class, 'sertifikatPreview'])
+    ->name('donasi.sertifikat.preview');
+});
