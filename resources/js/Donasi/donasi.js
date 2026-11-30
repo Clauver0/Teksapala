@@ -96,9 +96,21 @@ function pasangModal(idModal, idTombolLanjut) {
 const bank = pasangModal("modalBank", "lanjutBank");
 const qris = pasangModal("modalQRIS", "lanjutQris");
 
-window.bukaBank = bank.buka;
+function setMetode(nilai) {
+    const input = document.getElementById("metode-donasi");
+    if (input) input.value = nilai;
+}
+
+window.bukaBank = function () {
+    setMetode("Transfer Bank");
+    bank.buka();
+};
 window.tutupBank = bank.tutup;
-window.bukaQris = qris.buka;
+
+window.bukaQris = function () {
+    setMetode("QRIS");
+    qris.buka();
+};
 window.tutupQris = qris.tutup;
 
 /* ===== Salin nomor rekening ===== */
