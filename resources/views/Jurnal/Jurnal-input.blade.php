@@ -22,16 +22,17 @@
                       {{ session('success') }}
                       </div>
                       @endif
-                     @if ($errors->any())
-                         <div style="color:red;">
-                           <ul>
-                              @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                              @endforeach
-                            </ul>
-                          </div>
-                      @endif
+                    
                       <div class="card-Jurnal-input">
+                         @if ($errors->any())
+      <div class="alert alert-danger">
+          <ul>
+              @foreach ($errors->all() as $error)
+                  <li>{{ $error }}</li>
+              @endforeach
+          </ul>
+      </div>
+  @endif
                         <div class="judul-jurnal">
                          <label for="judul">Judul Jurnal :</label>
                          <input type="text" id="judul" name="judul_jurnal" class="form-control"

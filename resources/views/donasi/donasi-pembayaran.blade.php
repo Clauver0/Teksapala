@@ -48,8 +48,8 @@
                     <div class="metode-kartu metode-qris">
                         <div class="metode-judul">QRIS</div>
                         <div class="metode-isi">
-                             <button type="button" class="btn-pilih" onclick="bukaQris()">QRIS</button>
-                            
+                            <img src="{{ asset('icons/QRIS.png') }}" alt="QRIS" class="ikon-kartu-QRIS" aria-hidden="true">
+                            <button type="button" class="btn-pilih" onclick="bukaQris()">QRIS</button>
                         </div>
                     </div>
                 </div>

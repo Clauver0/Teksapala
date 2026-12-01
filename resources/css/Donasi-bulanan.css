@@ -372,14 +372,16 @@
 /* Kotak besar "Metode Pembayaran" */
 .card-pembayaran {
     width: 90%;
-    padding: 0; /* header menempel ke atas */
-    padding-bottom: 40px; /* ruang kosong di bawah, ubah sesuai selera */
+    padding: 0;
     border-radius: 12px;
     background-color: #f1f1f1;
     overflow: hidden;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
-}
 
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 300px); /* memanjang sampai dekat bawah layar */
+}
 .card-pembayaran-header {
     padding: 12px;
     background-color: #5c4018;
@@ -387,22 +389,24 @@
     font-size: 18px;
     font-weight: bold;
     text-align: center;
-
 }
 
 /* Dua kartu: BANK dan QRIS */
 .metode-baris {
+    flex: 1;
     display: flex;
-    justify-content: center;
+    justify-content: center; /* tengah horizontal */
+    align-items: center; /* tengah vertikal */
+    align-content: center;
     flex-wrap: wrap;
-    gap: 40px;
-    padding: 24px 20px 20px;
+    gap: 32px;
+    padding: 32px 20px;
 }
-
 .metode-kartu {
     display: flex;
     flex-direction: column;
-    width: 184px;
+    width: 200px;
+    height: 220px;
     border-radius: 8px;
     background-color: #ffffff;
     overflow: hidden;
@@ -519,7 +523,14 @@
     outline: 3px solid #5c4018;
     outline-offset: 2px;
 }
-
+.ikon-kartu-QRIS {
+    position: relative;
+    width: 106px;
+    height: 68px;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
 .card-sukarela {
     width: 90%;
     margin-top: 20px;

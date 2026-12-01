@@ -41,7 +41,14 @@ public function store(Request $request)
         'deskripsi'      => 'nullable|string',
         'tanggal_jurnal' => 'required|date',
         'gambar'         => 'nullable|image|max:2048',
-    ]);
+    ],[
+    'judul_jurnal.required'   => 'Judul jurnal wajib diisi.',
+    'jenis_tanaman.required'  => 'Jenis tanaman wajib diisi.',
+    'tanggal_jurnal.required' => 'Tanggal jurnal wajib dipilih.',
+    'gambar.image'            => 'File harus berupa gambar (JPG, PNG, atau WEBP).',
+    'gambar.mimes'            => 'Format gambar harus JPG, PNG, atau Image',
+    'gambar.max'              => 'Ukuran gambar maksimal 2 MB.',
+]);
 
     if ($request->hasFile('gambar')) {
         $data['gambar'] = $request->file('gambar')->store('jurnal', 'public');
@@ -87,7 +94,14 @@ public function store(Request $request)
         'deskripsi'      => 'nullable|string',
         'tanggal_jurnal' => 'required|date',
         'gambar'         => 'nullable|image|max:2048',
-    ]);
+    ],[
+    'judul_jurnal.required'   => 'Judul jurnal wajib diisi.',
+    'jenis_tanaman.required'  => 'Jenis tanaman wajib diisi.',
+    'tanggal_jurnal.required' => 'Tanggal jurnal wajib dipilih.',
+    'gambar.image'            => 'File harus berupa gambar (JPG, PNG, atau WEBP).',
+    'gambar.mimes'            => 'Format gambar harus JPG, PNG, atau Image',
+    'gambar.max'              => 'Ukuran gambar maksimal 2 MB.',
+]);
 
        if ($request->hasFile('gambar')) {
             if ($jurnal->gambar) {

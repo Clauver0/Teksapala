@@ -20,7 +20,7 @@
    
            <button type="button" class="btn btn-donasi"
     onclick="window.location.href='{{ route('donasi') }}'">
-    Donasi
+    Donasi 
 </button>
              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   
  
