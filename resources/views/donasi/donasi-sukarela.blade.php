@@ -10,35 +10,33 @@
 </head>
 <body>
       <div class="donasi">
-        @include('components.menubar')
-        <img src="/icons/Donasi-welpapaer.jpeg" alt="donasi" class="donasi-img">
-    </div>
-     <div class="card">
-    <div class="card-header">LIHAT INFORMASI DONASI</div>
- 
+          @include('components.menubar')
+             <img src="/icons/Donasi-welpapaer.jpeg" alt="donasi" class="donasi-img">
+     </div>
+      <div class="card" id="main-panel">
+       <div class="card-header"><a class="dok-back" href="{{ route('donasi') }}" aria-label="Kembali ke beranda">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+                 <line x1="19" y1="12" x2="5" y2="12"></line>
+                 <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+         </a>LIHAT INFORMASI DONASI</div>
     <div class="card-body">
-   
-           <button type="button" class="btn btn-donasi"
-    onclick="window.location.href='{{ route('donasi') }}'">
-    Donasi 
-</button>
              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   
  
         {{-- Kotak donasi sukarela --}}
         <div class="card-sukarela">
             <div class="card-pembayaran-header">Donasi Sukarela</div>
- 
             {{-- Ganti action="#" dengan route penyimpanan donasi kamu --}}
-          
-<form action="{{ route('donasi.pembayaran') }}" method="POST">
-    @csrf
+            <form action="{{ route('donasi.pembayaran') }}" method="POST">
+              @csrf
 
-    <div class="sukarela-isi">
-        <div class="sukarela-input">
-            <label for="nominal" class="sukarela-label">
-                Masukkan Donasimu:
-            </label>
-
+    Q   <div class="sukarela-isi">
+            <div class="sukarela-input">
+                <label for="nominal" class="sukarela-label">
+                 Masukkan Donasimu:
+                </label>
             <div class="input-rupiah">
                 <span class="rupiah-simbol">Rp</span>
                 <input
@@ -64,7 +62,6 @@
         Donasikan
     </button>
 </form>
-
         </div>
     </div>
 </div>
@@ -75,8 +72,6 @@
         const angka = this.value.replace(/\D/g, '');
         this.value = angka ? Number(angka).toLocaleString('id-ID') : '';
     });
-</script>
-    
-      
+</script>    
 </body>
 </html>

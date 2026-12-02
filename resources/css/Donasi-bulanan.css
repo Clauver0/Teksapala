@@ -1,3 +1,4 @@
+/*=======================================DONASI BULANAN=========================================*/
 .donasi-img {
     position: absolute;
     top: 0;
@@ -6,7 +7,7 @@
     height: 100%;
     object-fit: cover;
     z-index: 1;
-    filter: brightness(0.5); /* gambar terpotong rapi, tidak gepeng */
+    filter: brightness(0.5);
 }
 
 .Donasi-welpapaer {
@@ -17,8 +18,7 @@
 .donasi-hero {
     position: relative;
     width: 100%;
-    height: 100vh; /* Setinggi layar (bisa diubah ke 500px jika mau pendek) */
-    /* Lapisan gelap transparan agar card lebih menonjol */
+    height: 100vh;
     background-color: #000;
 }
 .donasi-img {
@@ -27,41 +27,35 @@
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Agar gambar tidak gepeng */
-    z-index: 1; /* Berada di lapisan bawah */
-    opacity: 0.8; /* Sedikit transparan agar card terbaca */
+    object-fit: cover;
+    z-index: 1;
+    opacity: 0.8;
 }
 
 .card {
     position: absolute;
     top: 50%;
-    transform: translateY(-50%); /* hanya tengah vertikal */
+    transform: translateY(-50%);
     z-index: 10;
-
     width: 90%;
     height: 600px;
     max-width: 1000px;
-    background-color: rgba(
-        244,
-        241,
-        234,
-        0.7
-    ); /* 0 = transparan penuh, 1 = solid */
+    background-color: rgba(244, 241, 234, 0.7);
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
 }
 
 .card-header {
-    position: relative; /* acuan posisi untuk tombol kembali */
+    position: relative;
     background-color: #5c4018;
     color: white;
     font-weight: bold;
-    padding: 15px 56px; /* ruang kiri-kanan supaya teks tidak tertimpa panah */
+    padding: 15px 56px;
     text-align: center;
     font-size: 25px;
 }
-/* Tombol kembali di pojok kiri header */
+
 .dok-back {
     position: absolute;
     left: 12px;
@@ -73,7 +67,7 @@
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    color: #fff; /* panah putih, kontras dengan header cokelat */
+    color: #fff;
     text-decoration: none;
     transition: background-color 0.2s;
 }
@@ -91,8 +85,8 @@
     min-height: 250px;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start; /* tengah vertikal */
-    align-items: center; /* tengah horizontal */
+    justify-content: flex-start;
+    align-items: center;
     gap: 20px;
 }
 
@@ -129,12 +123,11 @@
     background-image: var(--gambar-kartu);
     background-size: cover;
     background-position: center;
-    height: 110px; /* tinggi tetap, ubah sesuai selera */
+    height: 110px;
     min-height: 0;
-
     display: flex;
-    align-items: center; /* tengah vertikal */
-    justify-content: center; /* tengah horizontal */
+    align-items: center;
+    justify-content: center;
     text-align: center;
 }
 
@@ -151,7 +144,7 @@
 }
 
 .card-input-donasi-header .header-teks h3 {
-    margin-top: 6px; /* jarak antara dua baris teks */
+    margin-top: 6px;
 }
 
 .card-input-donasi-header::before {
@@ -161,7 +154,6 @@
     background: rgba(0, 0, 0, 0.45);
 }
 
-/* Teks tetap di atas lapisan gelap */
 .card-input-donasi-header .header-teks {
     position: relative;
     z-index: 1;
@@ -176,7 +168,7 @@
 }
 .header-teks {
     position: absolute;
-    inset: 0; /* menutupi seluruh foto */
+    inset: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -233,20 +225,20 @@
     flex-wrap: nowrap;
     gap: 15px;
     padding: 0px 15px;
-    overflow-x: scroll; /* scrollbar selalu tampil */
+    overflow-x: scroll;
     overflow-y: hidden;
 }
 .daftar-tanaman::after {
     content: "";
-    flex: 0 0 600px; /* ruang kosong tambahan di ujung kanan */
+    flex: 0 0 600px;
 }
 
 .qty {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background-color: #d9d9d9; /* jalur abu-abu */
-    border-radius: 999px; /* bentuk pil */
+    background-color: #d9d9d9;
+    border-radius: 999px;
     padding: 3px;
     margin-top: 8px;
 }
@@ -263,12 +255,12 @@
 }
 
 .qty-min {
-    background-color: #b8b8b8; /* abu-abu */
+    background-color: #b8b8b8;
     color: #000;
 }
 
 .qty-plus {
-    background-color: #5c4018; /* cokelat tua */
+    background-color: #5c4018;
     color: #fff;
 }
 
@@ -296,27 +288,24 @@
 .total-donasi {
     display: flex;
     align-items: center;
-    justify-content: flex-start; /* teks mulai dari kiri */
-    gap: 10px; /* jarak antara "Total Donasi:" dan "Rp 0,-" */
+    justify-content: flex-start;
+    gap: 10px;
     width: 100%;
-    box-sizing: border-box; /* padding tidak menambah lebar */
-    padding: 0 40px 0 30px; /* kiri 30px, kanan 40px */
+    box-sizing: border-box;
+    padding: 0 40px 0 30px;
 }
 
 .btn.btn-donasi-bayar {
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: auto;
-    /* lebar mengikuti isi, bukan persen */
     margin-right: 50px;
     min-width: 130px;
     height: 36px;
     padding: 0 20px;
-    flex-shrink: 0; /* tidak menciut saat kotak sempit */
-    margin-left: auto; /* tetap di kanan */
-
+    flex-shrink: 0;
+    margin-left: auto;
     border: 1px solid #777777;
     border-radius: 12px;
     background-color: #47a5ee;
@@ -324,8 +313,8 @@
     font-family: "Inter", sans-serif;
     font-size: 16px;
     font-weight: bold;
-    white-space: nowrap; /* teks tidak turun ke baris baru */
-    text-decoration: none; /* kalau elemennya <a> */
+    white-space: nowrap;
+    text-decoration: none;
     cursor: pointer;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
     transition:
@@ -341,7 +330,6 @@
     transform: scale(0.97);
 }
 
-/* Tab Donasi / Catatan */
 .tab-baris {
     display: flex;
     justify-content: space-between;
@@ -368,8 +356,7 @@
 .btn-tab.aktif {
     background-color: #ffffff;
 }
-
-/* Kotak besar "Metode Pembayaran" */
+/* ================================================BAGIAN PEMBAYARAN==================================================== */
 .card-pembayaran {
     width: 90%;
     padding: 0;
@@ -377,10 +364,9 @@
     background-color: #f1f1f1;
     overflow: hidden;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
-
     display: flex;
     flex-direction: column;
-    min-height: calc(100vh - 300px); /* memanjang sampai dekat bawah layar */
+    min-height: calc(100vh - 300px);
 }
 .card-pembayaran-header {
     padding: 12px;
@@ -391,12 +377,11 @@
     text-align: center;
 }
 
-/* Dua kartu: BANK dan QRIS */
 .metode-baris {
     flex: 1;
     display: flex;
-    justify-content: center; /* tengah horizontal */
-    align-items: center; /* tengah vertikal */
+    justify-content: center;
+    align-items: center;
     align-content: center;
     flex-wrap: wrap;
     gap: 32px;
@@ -439,7 +424,6 @@
     padding: 14px 12px;
 }
 
-/* Ikon kartu bank, digambar dengan CSS */
 .ikon-kartu {
     position: relative;
     width: 106px;
@@ -462,7 +446,6 @@
 }
 
 .ikon-kartu::after {
-    /* dua lingkaran logo */
     content: "";
     position: absolute;
     right: 10px;
@@ -481,7 +464,6 @@
     height: auto;
 }
 
-/* Tombol */
 .btn-pilih {
     width: 100%;
     padding: 5px 0;
@@ -541,7 +523,6 @@
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
 }
 
-/* Isi: input di kiri, catatan di kanan */
 .sukarela-isi {
     display: flex;
     align-items: center;
@@ -584,7 +565,7 @@
     outline: 3px solid #5c4018;
     outline-offset: 2px;
 }
-
+/* ================================================BAGIAN PEMBAYARAN SUKARELA==================================================== */
 .sukarela-catatan {
     flex: 1;
     min-width: 200px;
@@ -599,7 +580,6 @@
     font-style: normal;
 }
 
-/* Tombol Donasikan: pakai gaya .btn-lanjut, hanya ukurannya diubah */
 .btn-lanjut.btn-lebar {
     width: 170px;
     padding: 7px 0;
@@ -627,14 +607,14 @@ body {
     color: var(--text);
     display: grid;
     place-items: center;
-    padding: 24px 24px 24px 0; /* kiri 0 */
+    padding: 24px 24px 24px 0;
     background:
         radial-gradient(ellipse at 20% 30%, #6d8f45 0%, transparent 55%),
         radial-gradient(ellipse at 80% 70%, #3f5a24 0%, transparent 60%),
         linear-gradient(160deg, #2d4017, #1a2a0e);
 }
 
-/* ===== Kartu latar belakang ===== */
+/* ========================= Kartu latar belakang ====================== */
 .page-card {
     width: min(690px, 100%);
     min-height: 480px;
@@ -682,7 +662,7 @@ body {
     border-radius: 6px;
 }
 
-/* ===== MODAL BANK ===== */
+/* ========================= MODAL BANK ====================== */
 .bank-overlay {
     position: fixed;
     inset: 0;
@@ -698,7 +678,7 @@ body {
 }
 .bank-card {
     width: min(620px, 900%);
-    min-height: 330px; /* tinggi minimum, ubah sesuai selera */
+    min-height: 330px;
     max-height: 80vh;
     overflow-y: auto;
     margin: 0;
@@ -750,8 +730,7 @@ body {
     cursor: pointer;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 }
-
-/* ===== MODAL QRIS ===== */
+/* ======================= MODAL QRIS ==================== */
 .qris-overlay {
     position: fixed;
     inset: 0;
@@ -808,6 +787,9 @@ body {
     cursor: pointer;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 }
+/* ================================================================================================================= */
+
+/* ================================================BAGIAN POP UP==================================================== */
 .popup-overlay {
     position: fixed;
     inset: 0;
@@ -860,8 +842,8 @@ body {
     inset: 0;
     background: rgba(0, 0, 0, 0.5);
     display: flex;
-    align-items: center; /* tengah vertikal */
-    justify-content: center; /* tengah horizontal */
+    align-items: center;
+    justify-content: center;
     z-index: 9999;
 }
 
@@ -902,3 +884,4 @@ body {
     font-size: 15px;
     cursor: pointer;
 }
+/* ==================================================================================================================== */
