@@ -37,12 +37,12 @@
         
            <div class="card-input-donasi">
             <div class="card-input-donasi-header"
-     style="--gambar-kartu: url('{{ $gambarHeader }}');">
-    <div class="header-teks">
-        <small>Donasikan Tanaman</small>
-        <h3>{{ strtoupper($jadwal->judul) }}</h3>
-    </div>
-</div>
+                style="--gambar-kartu: url('{{ $gambarHeader }}');">
+             <div class="header-teks">
+              <small>Donasikan Tanaman</small>
+                <h3>{{ strtoupper($jadwal->judul) }}</h3>
+            </div>
+        </div>
 
 
            <div class="card-input-donasi-body">

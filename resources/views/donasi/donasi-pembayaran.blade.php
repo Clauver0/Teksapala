@@ -29,7 +29,6 @@
          
         <div class="card-body">
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-
             {{-- Kotak metode pembayaran --}}
             <div class="card-pembayaran">
                 <div class="card-pembayaran-header">Metode Pembayaran</div>

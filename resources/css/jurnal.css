@@ -83,7 +83,7 @@
 /* ==================================================================*/
 
 /* ==============================INPUT JURNAL======================== */
-.card-Jurnal-input {
+.card-jurnal-input {
     flex: 1;
     border-radius: 12px;
     display: flex;
@@ -179,7 +179,7 @@ textarea.form-control {
     flex-direction: column;
     gap: 10px;
 }
-.card-Jurnal-Kelola {
+.card-jurnal-Kelola {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -210,7 +210,7 @@ textarea.form-control {
     overflow-x: hidden !important;
     height: 100%;
 }
-.card-Jurnal-Kelola {
+.card-jurnal-kelola {
     display: flex;
     flex-direction: column;
     align-items: stretch;

@@ -10,7 +10,7 @@
 <body>
      <div class="jurnal-hero">
           @include('components.menubar')
-        <img src="/icons/jurnals-icon.jpeg" alt="Jurnal" class="jurnal-img"> 
+        <img src="/icons/Jurnals-icon.jpeg" alt="Jurnal" class="jurnal-img"> 
       </div>
          <div  class="card">
           <div class="card-header">Kelola Jurnal</div> 

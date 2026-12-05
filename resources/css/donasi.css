@@ -1,4 +1,3 @@
-
 /* =========================================
    1. RESET & BASE STYLES
    ========================================= */
@@ -126,10 +125,7 @@
     justify-content: space-between;
 
     background-image:
-        linear-gradient(
-            rgba(0, 0, 0, 0.45),
-            rgba(0, 0, 0, 0.45)
-        ),
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
         var(--gambar-kartu);
 
     background-size: cover;

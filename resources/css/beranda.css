@@ -10,7 +10,7 @@ body.beranda-layout {
     display: flex;
     flex-direction: row; /* Memastikan sidebar, konten, dan panel berjejer ke samping */
     overflow: hidden;
-    font-family: 'inter', sans-serif;
+    font-family: "inter", sans-serif;
     box-sizing: border-box;
 }
 
@@ -23,21 +23,21 @@ body.beranda-layout {
 .hehe-content {
     flex: 1;
     display: flex;
-    align-items: center;       /* posisi vertikal */
+    align-items: center; /* posisi vertikal */
     justify-content: flex-end; /* atau flex-start / center */
-    padding: 2rem 14rem;        /* atur padding atas-bawah dan kiri-kanan di sini */
+    padding: 2rem 14rem; /* atur padding atas-bawah dan kiri-kanan di sini */
     min-width: 0;
-    box-sizing: border-box;    /* penting agar padding tidak menambah lebar flex item */
+    box-sizing: border-box; /* penting agar padding tidak menambah lebar flex item */
 }
 
 .hehe-quote {
     color: #ffffff;
     font-size: 3rem;
-    font-family: 'Josefin Slab', serif;
+    font-family: "Josefin Slab", serif;
     font-weight: 400;
     line-height: 1.35;
-    max-width: 100%;           /* agar menyesuaikan ruang jika padding diperbesar */
-    width: 480px;              /* batas lebar ideal */
+    max-width: 100%; /* agar menyesuaikan ruang jika padding diperbesar */
+    width: 480px; /* batas lebar ideal */
     font-style: italic;
     text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
     box-sizing: border-box;
@@ -45,8 +45,8 @@ body.beranda-layout {
 
 /* Dashboard Panel Kanan / Latar Belakang di Belakang Kartu */
 .kartu-donasi {
-    width: 430px;      /* Diperbesar dari 350px menjadi 430px (bisa disesuaikan lagi) */
-    min-width: 430px;  /* Menyesuaikan min-width agar ukurannya tetap stabil */
+    width: 430px; /* Diperbesar dari 350px menjadi 430px (bisa disesuaikan lagi) */
+    min-width: 430px; /* Menyesuaikan min-width agar ukurannya tetap stabil */
     height: 100vh;
     padding: 1.2rem;
     display: flex;
@@ -55,11 +55,11 @@ body.beranda-layout {
     overflow-y: auto;
     flex-shrink: 0;
     box-sizing: border-box;
-    
-    background-color: rgba(0, 0, 0, 0.4); 
-    backdrop-filter: blur(10px);            
+
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    
+
     border-top-left-radius: 0rem;
     border-bottom-left-radius: 0rem;
 }
@@ -82,13 +82,15 @@ body.beranda-layout {
     text-align: right;
 }
 
-.card-header-donasi { 
-    background-color: 
-    #48bb78; }
+.card-header-donasi {
+    background-color: #48bb78;
+}
 .card-header-jejak {
-     background-color: #4a5568; }
-.card-header-jadwal { 
-    background-color: #a0aec0; }
+    background-color: #4a5568;
+}
+.card-header-jadwal {
+    background-color: #a0aec0;
+}
 
 .card-body-content {
     padding: 1rem 1.2rem;

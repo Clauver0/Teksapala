@@ -8,8 +8,7 @@
 
 @vite([
     'resources/css/jurnal.css',
-    'resources/js/jurnal.js',
-
+    'resources/js/Jurnal.js',
 ])
 
 </head>
@@ -17,7 +16,7 @@
 
     <div class="jurnal-hero">
         @include('components.menubar')
-        <img src="/icons/jurnals-icon.jpeg" alt="Jurnal" class="jurnal-img">
+        <img src="/icons/Jurnals-icon.jpeg" alt="Jurnal" class="jurnal-img">
     </div>
 
     <div class="card">
